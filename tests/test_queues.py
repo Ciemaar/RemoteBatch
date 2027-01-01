@@ -88,7 +88,6 @@ def test_client_queue_queue_job_offline(mock_boto3, mocker):
 
 def test_client_queue_queue_job_online(mock_boto3, mocker):
     """Test queuing a job when online."""
-    _, mock_bucket = mock_boto3
     queue = ClientQueue("/tmp/cq", check_network=lambda: True)
     queue.connect()
 

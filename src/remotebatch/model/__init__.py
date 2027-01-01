@@ -260,8 +260,6 @@ class Job:
 class QueuedJob(Job):
     """A standard Job stored in the processing queue."""
 
-    pass
-
 
 class BatchJob(Job):
     """A Job executed as part of a batch process."""
@@ -447,7 +445,8 @@ class BatchQueue:
                     full_obj = self.bucket.Object(obj.key)
                     try:
                         full_obj.load()
-                    except Exception:
+                    except Exception as e:
+                        logging.warning("Skipping unreadable job %s: %s", obj.key, e)
                         continue
 
                     job = self.job_class(s3key=full_obj)
