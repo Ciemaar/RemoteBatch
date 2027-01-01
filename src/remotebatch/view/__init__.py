@@ -97,11 +97,9 @@ class ManagerMain(QtWidgets.QMainWindow):
 
     def about(self):
         """Show the about dialog."""
-        pass
 
     def settings(self):
         """Show the settings dialog."""
-        pass
 
     def refilter(self):
         """Filter the visible jobs based on selected filter action."""
@@ -225,7 +223,7 @@ class AddJobDialog(QtWidgets.QDialog):
     def accept(self):
         """Handle dialog acceptance, updating the job target."""
         self.job.set_jobfile(self.generalTab.targetPath, self.generalTab.targetFile)
-        return super(self.__class__, self).accept()
+        return super().accept()
 
 
 class GeneralTab(QtWidgets.QWidget):

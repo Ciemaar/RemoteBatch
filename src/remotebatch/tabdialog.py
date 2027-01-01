@@ -187,7 +187,7 @@ if __name__ == "__main__":
 
     app = QtWidgets.QApplication(sys.argv)
 
-    fileName = sys.argv[1] if len(sys.argv) >= ARGS_MIN_LENGTH else "."
+    file_name = sys.argv[1] if len(sys.argv) >= ARGS_MIN_LENGTH else "."
 
-    tabdialog = TabDialog(fileName)
+    tabdialog = TabDialog(file_name)
     sys.exit(tabdialog.exec())

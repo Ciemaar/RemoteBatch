@@ -65,17 +65,17 @@ The original implementation relied on an outdated `boto` version. It has been mi
 
 ______________________________________________________________________
 
-# PyQt6 Developer Guide
+## PyQt6 Developer Guide
 
 This guide is intended for developers who are new to PyQt6 and graphical user interface (GUI) development in general. It explains the core concepts used in this project's GUI applications.
 
-## What is PyQt6?
+### What is PyQt6?
 
 PyQt6 is a comprehensive set of Python bindings for Qt v6, a powerful cross-platform C++ application framework. It allows you to write desktop applications that look and feel native on Windows, macOS, and Linux.
 
-## Core Concepts
+### Core Concepts
 
-### 1. The Application and the Event Loop
+#### 1. The Application and the Event Loop
 
 Every PyQt6 application must have exactly one `QApplication` object. This object manages application-wide resources and, most importantly, the **event loop**.
 
@@ -94,7 +94,7 @@ sys.exit(app.exec())
 
 **The Event Loop** is an infinite loop that waits for user interactions (mouse clicks, key presses) or system events (timers, network data). When an event occurs, the loop dispatches it to the appropriate widget. If the event loop is blocked (e.g., by a long-running calculation like a network request or file processing), the entire UI will freeze.
 
-### 2. Widgets and Layouts
+#### 2. Widgets and Layouts
 
 **Widgets** are the building blocks of the UI. Everything you see is a widget: buttons (`QPushButton`), labels (`QLabel`), text inputs (`QLineEdit`), lists (`QListWidget`), and even the main window itself (`QMainWindow` or `QDialog`).
 
@@ -121,7 +121,7 @@ window.setLayout(layout)
 window.show()
 ```
 
-### 3. Signals and Slots (Event Handling)
+#### 3. Signals and Slots (Event Handling)
 
 This is PyQt's mechanism for communication between objects.
 
@@ -142,12 +142,12 @@ button.clicked.connect(my_custom_function)
 
 In this codebase, look at how the `refreshButton` in `ManagerMain` connects its `clicked` signal to the `refresh` method.
 
-### 4. Dialogs
+#### 4. Dialogs
 
 Dialogs (`QDialog`) are pop-up windows used to interact with the user for a specific task. They can be *modal* (blocking interaction with the main window until closed) or *modeless*.
 Our `AddJobDialog` is executed modally using the `.exec()` method. It returns a result code (like `QDialog.DialogCode.Accepted` if the user clicks "Ok").
 
-### 5. Threading (`QThread`)
+#### 5. Threading (`QThread`)
 
 As mentioned, blocking the event loop freezes the UI. If you need to perform a slow operation (like fetching a list of remote jobs from S3), you should offload that work to a separate thread.
 
@@ -169,7 +169,7 @@ When `ManagerMain.refresh()` is called, it initializes a `RunMe` thread with the
 
 *Important Note:* You should generally only update UI elements (widgets) from the main thread. If a background thread needs to update the UI, it should emit a signal that is connected to a slot running in the main thread.
 
-### 6. Testing PyQt Apps
+#### 6. Testing PyQt Apps
 
 Testing GUIs can be tricky. We use `pytest-qt`, which provides fixtures (like `qapp`) that handle setting up the `QApplication` and event loop for tests.
 
